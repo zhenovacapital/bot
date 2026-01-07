@@ -1,7 +1,5 @@
 import logging
 import os
-from threading import Thread
-from flask import Flask
 from telegram import Update, InlineKeyboardButton, InlineKeyboardMarkup
 from telegram.ext import ApplicationBuilder, ContextTypes, CommandHandler, CallbackQueryHandler
 from telegram.error import NetworkError
@@ -12,21 +10,6 @@ logging.basicConfig(
     format='%(asctime)s - %(name)s - %(levelname)s - %(message)s',
     level=logging.INFO
 )
-
-# --- FLASK SERVER FOR RENDER (KEEP ALIVE) ---
-app = Flask('')
-
-@app.route('/')
-def home():
-    return "Bot is running!"
-
-def run_http():
-    app.run(host='0.0.0.0', port=int(os.environ.get("PORT", 8080)))
-
-def keep_alive():
-    t = Thread(target=run_http)
-    t.start()
-# ---------------------------------------------
 
 # 2. Define Command Handlers
 # This function runs when a user sends /start
@@ -134,9 +117,6 @@ async def button_click(update: Update, context: ContextTypes.DEFAULT_TYPE):
 if __name__ == '__main__':
     # REPLACE THE TEXT BELOW WITH YOUR NEW TOKEN FROM BOTFATHER
     TOKEN = "8237933928:AAFn1MgnImo5b57mGvVataK154KucD1DRqA"
-    
-    # Start the fake website server in background
-    keep_alive()
     
     # Build the application
     application = ApplicationBuilder().token(TOKEN).build()
